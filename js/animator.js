@@ -33,17 +33,23 @@ export class TrunkAnimator {
     this._audioMetricsProvider = typeof fn === "function" ? fn : null;
   }
 
-  bindRoot(root, characters = []) {
+  bindRoot(root, characters = [], { preserveState = false } = {}) {
     this.meshes = [];
     this.morphNames.clear();
-    this.currentWeights.clear();
+    if (!preserveState) {
+      this.currentWeights.clear();
+    }
 
     root.traverse((obj) => {
       if (obj.isMesh && obj.morphTargetDictionary && obj.morphTargetInfluences) {
         this.meshes.push(obj);
-        for (const name of Object.keys(obj.morphTargetDictionary)) {
+        for (const [name, idx] of Object.entries(obj.morphTargetDictionary)) {
           this.morphNames.add(name);
-          if (!this.currentWeights.has(name)) this.currentWeights.set(name, 0);
+          if (preserveState && this.currentWeights.has(name)) {
+            obj.morphTargetInfluences[idx] = this.currentWeights.get(name);
+          } else if (!this.currentWeights.has(name)) {
+            this.currentWeights.set(name, 0);
+          }
         }
       }
     });
@@ -51,12 +57,14 @@ export class TrunkAnimator {
     const ids = new Set();
     for (const ch of characters) {
       ids.add(ch.id);
-      const base = this._normalizeExpr(ch.default_expression);
-      this.idleExpressions.set(ch.id, {
-        baseExpression: base,
-        activeExpression: { ...base },
-        revertAtMs: 0,
-      });
+      if (!preserveState || !this.idleExpressions.has(ch.id)) {
+        const base = this._normalizeExpr(ch.default_expression);
+        this.idleExpressions.set(ch.id, {
+          baseExpression: base,
+          activeExpression: { ...base },
+          revertAtMs: 0,
+        });
+      }
     }
     this.faceIds = Array.from(ids);
   }

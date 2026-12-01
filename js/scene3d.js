@@ -129,6 +129,8 @@ export class TrunkScene {
     this._setupLightingAndStage();
 
     this.trunkMeshes = [];
+    this.modelCache = new Map(); // styleKey -> THREE.Group
+    this.activeStyleKey = null;
     this.faceItems = []; // [{ face, centerVec, frame, rx, ry }]
     this.hotspotPins = []; // [{ id, el, worldPos, normal }]
     this.pinsVisible = true;
@@ -282,27 +284,47 @@ export class TrunkScene {
     this.renderer.setSize(w, h);
   }
 
-  async loadModel(url, onProgress) {
+  _activateRoot(styleKey, root) {
+    for (const [k, cached] of this.modelCache.entries()) {
+      cached.visible = k === styleKey;
+    }
+    root.visible = true;
+    this.activeStyleKey = styleKey;
+    this.modelRoot = root;
+    this.trunkMeshes = [];
+    root.traverse((obj) => {
+      if (obj.isMesh) {
+        this.trunkMeshes.push(obj);
+      }
+    });
+    this.renderer.shadowMap.needsUpdate = true;
+    return root;
+  }
+
+  async setStyleModel(styleKey, url, onProgress) {
+    if (this.modelCache.has(styleKey)) {
+      const cached = this.modelCache.get(styleKey);
+      return this._activateRoot(styleKey, cached);
+    }
+
     const loader = new GLTFLoader();
     return new Promise((resolve, reject) => {
       loader.load(
         url,
         (gltf) => {
-          this.modelRoot = gltf.scene;
-          this.trunkMeshes = [];
-          this.modelRoot.traverse((obj) => {
+          const root = gltf.scene;
+          root.traverse((obj) => {
             if (obj.isMesh) {
               obj.castShadow = true;
               obj.receiveShadow = true;
               if (obj.material && obj.material.aoMap) {
                 obj.material.aoMapIntensity = 0.9;
               }
-              this.trunkMeshes.push(obj);
             }
           });
-          this.scene.add(this.modelRoot);
-          this.renderer.shadowMap.needsUpdate = true;
-          resolve(this.modelRoot);
+          this.modelCache.set(styleKey, root);
+          this.scene.add(root);
+          resolve(this._activateRoot(styleKey, root));
         },
         (xhr) => {
           if (xhr.total > 0) {
@@ -312,6 +334,10 @@ export class TrunkScene {
         (err) => reject(err)
       );
     });
+  }
+
+  async loadModel(url, onProgress, styleKey = "carved") {
+    return this.setStyleModel(styleKey, url, onProgress);
   }
 
   registerCatalog(catalogFaces, colorById = {}) {

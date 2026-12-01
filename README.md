@@ -13,7 +13,7 @@ Applicazione web statica al 100% (`HTML + CSS + ES Modules Three.js + Web Audio`
 - `assets/tronco_animated.glb` — Modello 3D riggato v3 (`15.78 MiB`, `16,541,360` byte)
 - `data/dialogues.json`, `data/faces_catalog.json`, `data/audio_manifest.json` — Alberi di dialogo, geometrie volti e indice delle clip `.mp3` pronte
 - `audio/face_01..11/` — Clip audio sincronizzate da `04_dialogues/audio/` tramite `scripts/09_sync_and_serve_webapp.py`
-- `.nojekyll`, `avvia_webapp.bat` & [PUBBLICA_SITO.md](PUBBLICA_SITO.md) — Supporto GitHub Pages, avvio locale e guida pubblicazione gratuita
+- `.nojekyll`, `avvia_webapp.bat`, `pubblica_su_github.bat` & [PUBBLICA_SITO.md](PUBBLICA_SITO.md) — Supporto GitHub Pages, avvio locale e pubblicazione online con 1 click
 
 ---
 
@@ -28,6 +28,8 @@ Applicazione web statica al 100% (`HTML + CSS + ES Modules Three.js + Web Audio`
 
 ---
 
-## Pubblicare Online (GitHub Pages / Cloudflare Pages)
+## Sito Pubblico Online & Aggiornamenti
 
-Vedi la guida completa in [PUBBLICA_SITO.md](PUBBLICA_SITO.md): tutti i percorsi sono relativi (`./`), senza build step né API Key, e l'intero pacchetto rientra ampiamente nei limiti gratuiti di **GitHub Pages**.
+- **Sito Live (GitHub Pages)**: `https://dan-mi997.github.io/tronco-multibarce/`
+- **Repository Pubblico**: `https://github.com/Dan-mi997/tronco-multibarce`
+- Quando riscrivi le frasi in `04_dialogues/dialogues.json` o aggiungi i `.mp3` di Barce in `04_dialogues/audio/`, fai **doppio click su `05_web_app/pubblica_su_github.bat`** per aggiornare automaticamente anche il sito pubblico. Vedi anche [PUBBLICA_SITO.md](PUBBLICA_SITO.md).

@@ -19,6 +19,11 @@ const EMO_LABELS_IT = {
 };
 
 const AUDIO_ALT_EXTS = [".mp3", ".ogg", ".m4a", ".wav", ".webm"];
+const KEY_MODEL_STYLE = "multibarce_model_style";
+const MODEL_STYLES = {
+  carved: { label: "Intagliato", url: "./assets/tronco_animated.glb" },
+  arcane: { label: "Arcane", url: "./assets/tronco_animated_arcane.glb" },
+};
 
 const els = {
   app: document.getElementById("app"),
@@ -31,6 +36,7 @@ const els = {
   toast: document.getElementById("toast"),
 
   btnPins: document.getElementById("btn-toggle-pins"),
+  btnToggleStyle: document.getElementById("btn-toggle-style"),
   btnAudio: document.getElementById("btn-toggle-audio"),
   btnResetCam: document.getElementById("btn-reset-cam"),
   btnRingBell: document.getElementById("btn-ring-bell"),
@@ -70,6 +76,8 @@ let animator = new TrunkAnimator();
 let audio = new AudioPlayer();
 
 let activeFaceId = null;
+let currentStyleKey = "carved";
+let isSwitchingStyle = false;
 let bellReactionCursor = 0;
 let pinsVisible = true;
 let mobileSheetMode = "split"; // "split" | "chat" | "3d"
@@ -86,6 +94,58 @@ function showToast(msg, isError = false) {
   els.toast.classList.remove("hidden");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => els.toast.classList.add("hidden"), 3000);
+}
+
+function updateStyleButtonUI(loadingPct = null) {
+  if (!els.btnToggleStyle) return;
+  const info = MODEL_STYLES[currentStyleKey] || MODEL_STYLES.carved;
+  const isArcane = currentStyleKey === "arcane";
+  els.btnToggleStyle.classList.toggle("arcane", isArcane);
+  els.btnToggleStyle.disabled = Boolean(isSwitchingStyle);
+
+  const labelEl = els.btnToggleStyle.querySelector(".btn-label");
+  if (!labelEl) return;
+  if (loadingPct !== null) {
+    const nextKey = currentStyleKey === "carved" ? "arcane" : "carved";
+    const nextLabel = MODEL_STYLES[nextKey]?.label || "Stile";
+    labelEl.textContent = `${nextLabel} ${loadingPct}%...`;
+  } else {
+    labelEl.textContent = `Stile: ${info.label}`;
+  }
+}
+
+async function switchModelStyle(nextKey) {
+  if (isSwitchingStyle || !MODEL_STYLES[nextKey] || !scene3d) return;
+  if (nextKey === currentStyleKey && scene3d.activeStyleKey === nextKey) return;
+
+  isSwitchingStyle = true;
+  const target = MODEL_STYLES[nextKey];
+  const needsDownload = !scene3d.modelCache.has(nextKey);
+
+  if (needsDownload) {
+    updateStyleButtonUI(0);
+    showToast(`Caricamento stile ${target.label} (~16 MB)...`);
+  } else {
+    updateStyleButtonUI();
+  }
+
+  try {
+    const newRoot = await scene3d.setStyleModel(nextKey, target.url, (ratio) => {
+      if (needsDownload) {
+        updateStyleButtonUI(Math.min(99, Math.round(ratio * 100)));
+      }
+    });
+    currentStyleKey = nextKey;
+    localStorage.setItem(KEY_MODEL_STYLE, currentStyleKey);
+    animator.bindRoot(newRoot, dialoguesData.characters, { preserveState: true });
+    showToast(`Stile ${target.label} attivo!`);
+  } catch (err) {
+    console.error("Errore cambio stile 3D:", err);
+    showToast(`Impossibile caricare lo stile ${target.label}.`, true);
+  } finally {
+    isSwitchingStyle = false;
+    updateStyleButtonUI();
+  }
 }
 
 function setMobileSheetMode(mode) {
@@ -614,6 +674,11 @@ function bindUIEvents() {
     scene3d.setPinsVisible(pinsVisible);
   });
 
+  els.btnToggleStyle?.addEventListener("click", () => {
+    const nextKey = currentStyleKey === "carved" ? "arcane" : "carved";
+    switchModelStyle(nextKey);
+  });
+
   els.btnAudio.addEventListener("click", () => {
     audio.unlockAudio();
     audio.setEnabled(!audio.enabled);
@@ -703,6 +768,10 @@ async function init() {
     for (const ch of dialoguesData.characters) charById.set(ch.id, ch);
     bellProp = (dialoguesData.interactive_props || [])[0] || null;
 
+    const storedStyle = localStorage.getItem(KEY_MODEL_STYLE);
+    currentStyleKey = storedStyle && MODEL_STYLES[storedStyle] ? storedStyle : "carved";
+
+    updateStyleButtonUI();
     updateAudioButtonUI();
     updateVisitedBadge();
     renderDock();
@@ -721,12 +790,17 @@ async function init() {
     for (const ch of dialoguesData.characters) colorMap[ch.id] = ch.ui_accent_color;
     scene3d.registerCatalog(catalogData.faces, colorMap);
 
-    els.loadingStatus.textContent = "Download modello 3D tronco_animated.glb...";
-    const modelRoot = await scene3d.loadModel("./assets/tronco_animated.glb", (ratio) => {
-      const pct = Math.max(8, Math.round(ratio * 100));
-      els.loadingBar.style.width = `${pct}%`;
-      els.loadingStatus.textContent = `Caricamento modello 3D e animazioni facciali (${pct}%)...`;
-    });
+    const styleInfo = MODEL_STYLES[currentStyleKey];
+    els.loadingStatus.textContent = `Download modello 3D (${styleInfo.label})...`;
+    const modelRoot = await scene3d.loadModel(
+      styleInfo.url,
+      (ratio) => {
+        const pct = Math.max(8, Math.round(ratio * 100));
+        els.loadingBar.style.width = `${pct}%`;
+        els.loadingStatus.textContent = `Caricamento modello ${styleInfo.label} (${pct}%)...`;
+      },
+      currentStyleKey
+    );
 
     animator.bindRoot(modelRoot, dialoguesData.characters);
     animator.setAudioMetricsProvider(() => audio.getLiveAudioMetrics());
