@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0f13" />
+  <title>Tronco MultiBarce — Totem Interattivo 3D</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- Viewport 3D Principale -->
+    <main id="viewport-wrap">
+      <div id="canvas-container"></div>
+      <div id="hotspot-layer" aria-label="Segnaposti volti sul tronco"></div>
+
+      <!-- Barra HUD Superiore -->
+      <header id="top-hud" class="glass-bar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <div>
+            <h1>Tronco MultiBarce</h1>
+            <p class="brand-sub">10 volti scolpiti · Dialoghi & Voce di Barce</p>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btn-toggle-pins" class="hud-btn active" type="button" title="Mostra o nascondi i segnaposti sui volti">
+            <span class="btn-icon">📍</span><span class="btn-label">Segnaposti</span>
+          </button>
+          <button id="btn-toggle-audio" class="hud-btn active" type="button" title="Attiva o disattiva la voce di Barce e i suoni">
+            <span class="btn-icon">🔊</span><span class="btn-label">Audio: ON</span>
+          </button>
+          <button id="btn-reset-cam" class="hud-btn" type="button" title="Torna alla vista intera del tronco">
+            <span class="btn-icon">↺</span><span class="btn-label">Reset Vista</span>
+          </button>
+          <button id="btn-ring-bell" class="hud-btn hud-btn-gold" type="button" title="Suona la Campanella scolpita (#05)">
+            <span class="btn-icon">🔔</span><span class="btn-label">Campanella</span>
+          </button>
+          <div id="visited-badge" class="hud-badge" title="Volti del tronco esplorati">
+            <span class="btn-icon">🪵</span><span id="visited-label">0/10 volti</span><span id="visited-short" class="mobile-only-inline">0/10</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Barra Rapida Selezione Personaggi -->
+      <nav id="character-dock" class="glass-bar" aria-label="Selezione rapida personaggi"></nav>
+
+      <!-- Suggerimento controlli -->
+      <div id="orbit-hint" class="glass-chip">
+        Trascina per ruotare · Rotella per zoom · DX per spostare · Clicca un volto per ascoltarlo
+      </div>
+
+      <!-- Overlay Caricamento Iniziale -->
+      <div id="loading-overlay">
+        <div class="loader-card">
+          <div class="spinner"></div>
+          <h2>Risveglio del Tronco MultiBarce...</h2>
+          <p id="loading-status">Caricamento modello 3D e animazioni facciali...</p>
+          <div class="progress-track">
+            <div id="loading-bar" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="hidden" role="status" aria-live="polite"></div>
+    </main>
+
+    <!-- Pannello Laterale Personaggio & Dialoghi a Scelta Multipla -->
+    <aside id="dialogue-panel">
+      <section id="char-header">
+        <div class="char-title-row">
+          <div class="char-avatar" id="char-avatar">🪵</div>
+          <div class="char-meta">
+            <div class="char-name-row">
+              <h2 id="char-name">Seleziona un Barce</h2>
+              <span id="char-id-pill" class="id-pill">totem</span>
+            </div>
+            <p id="char-subtitle" class="char-subtitle">Clicca un volto sul tronco o usa la barra in basso</p>
+          </div>
+          <button id="btn-mobile-sheet" class="icon-btn mobile-only" type="button" title="Cambia proporzione 3D / Dialoghi" aria-label="Espandi dialoghi o 3D">▴</button>
+          <button id="btn-toggle-bio" class="icon-btn" type="button" title="Mostra scheda e vicini sul tronco">ℹ️</button>
+          <button id="btn-restart-dialogue" class="icon-btn" type="button" title="Ricomincia il dialogo con questo volto">↺</button>
+        </div>
+
+        <div id="char-position-row" class="char-pos-row">
+          <span id="char-position-text">Esplora il tronco a 360°</span>
+          <span id="speaking-indicator" class="speaking-badge hidden">
+            <span class="wave"><i></i><i></i><i></i></span>
+            <span id="speaking-label">sta parlando...</span>
+          </span>
+        </div>
+
+        <!-- Scheda Bio espandibile -->
+        <div id="char-bio-drawer" class="bio-drawer hidden">
+          <p id="char-bio-text"></p>
+          <div id="char-traits" class="traits-list"></div>
+          <div id="char-neighbors-box" class="neighbors-box"></div>
+        </div>
+      </section>
+
+      <!-- Cronologia Battute -->
+      <div id="dialogue-log" class="dialogue-log" aria-live="polite"></div>
+
+      <!-- Controlli Sequenza & Scelte Multiple -->
+      <section id="dialogue-controls" class="dialogue-controls">
+        <div id="seq-bar" class="seq-bar hidden">
+          <span id="seq-status">Battuta 1/2</span>
+          <button id="btn-skip-line" class="btn-skip-line" type="button">Salta alle scelte ▸</button>
+        </div>
+        <div id="choices-box" class="choices-box" aria-label="Scelte di dialogo"></div>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

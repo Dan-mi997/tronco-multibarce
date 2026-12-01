@@ -1,0 +1,1522 @@
+{
+  "version": 2,
+  "updated_at": "2026-12-01T20:30:00+01:00",
+  "catalog_ref": "../03_faces_rigging/faces_catalog.json",
+  "world_lore": {
+    "title": "Il Tronco MultiBarce",
+    "trunk_concept": "Il Tronco MultiBarce è un'essenza leggendaria alta due metri che raccoglie, scolpisce nel legno e scompone in dieci volti distinti la complessissima personalità multipla di Barce, più una campanella incisa sul fronte che fa vibrare tutto il legno.",
+    "subject_profile": {
+      "name": "Barce",
+      "age": 28,
+      "summary": "Ragazzo alto dall'aria severa, persona fondamentalmente buona, generosa e attenta ai temi sociali e ambientali, con un amico vero non si tira mai indietro. È però estremamente umorale, capriccioso e brontolone, soggetto a improvvise esplosioni di rabbia feroce e a piccoli malanni fisici dietro l'angolo. Le sue 8 ore di sonno sono sacre; impreca e bestemmia molto quando perde la pazienza. Laureato in storia, grande viaggiatore: Giappone in solitaria, Marocco con la sua amata Sara, deserto della Namibia, vetta dell'Himalaya."
+    }
+  },
+  "characters": [
+    {
+      "id": "face_01",
+      "name": "Barce triste",
+      "short_title": "L'Ombra Sconsolata",
+      "archetype": "Malinconico sensibile",
+      "ui_accent_color": "#6b8fb5",
+      "spatial_position": {
+        "tier": "centro",
+        "side": "fronte (sopra incisione L.P.)",
+        "y_meters": 1.029,
+        "azimuth_deg": 348.6,
+        "neighbors": [
+          "Barce brontoloso (accanto, 23 cm)",
+          "Campanella (sopra, 34 cm)",
+          "Barce ecoterrorista (sotto, 36 cm)",
+          "Barce saggio (sotto, 41 cm)",
+          "Barce pessimista (sotto, 44 cm)"
+        ]
+      },
+      "bio_and_lore": "Scolpito proprio al centro della facciata frontale dentro un riquadro incavato sopra le lettere L.P., incarna la vena malinconica e fragile di Barce. Si sveglia spesso già giù di corda, basta un video triste sul futuro del pianeta o una parola storta nei commenti per fargli crollare l'umore.",
+      "traits": [
+        "Malinconico e ipersensibile",
+        "Ferito da commenti cattivi",
+        "Empatico e dolce",
+        "Sospira guardando il vuoto"
+      ],
+      "relationships": {
+        "face_02": "Barce brontoloso qui accanto sbuffa sempre, facendomi sentire ancora più stanco.",
+        "face_05": "La Campanella 34 cm sopra la mia fronte mi fa trasalire piano a ogni rintocco.",
+        "face_03": "Quando parlo col pessimista quaggiù sotto finisce del tutto il buonumore."
+      },
+      "default_expression": {
+        "mood_pos": 0.0,
+        "mood_neg": 0.72,
+        "brow_up": 0.25,
+        "squint": 0.15,
+        "head_nod": 0.2
+      },
+      "dialogue": {
+        "start": "intro",
+        "nodes": {
+          "intro": {
+            "lines": [
+              {
+                "id": "01_saluto_1",
+                "text": "Oh, ciao... scusa se ho questa faccia lunga dentro la cornice.",
+                "audio": "audio/face_01/01_saluto_1.mp3",
+                "emotion": "sad",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.75, "brow_up": 0.3, "squint": 0.15, "head_nod": 0.25 },
+                "speech_energy": 0.42
+              },
+              {
+                "id": "02_saluto_2",
+                "text": "Mi sono svegliato già giù di morale e non riesco nemmeno a capire bene perché... tu almeno stai bene?",
+                "audio": "audio/face_01/02_saluto_2.mp3",
+                "emotion": "sad",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.7, "brow_up": 0.35, "squint": 0.2, "head_nod": 0.3 },
+                "speech_energy": 0.4
+              }
+            ],
+            "choices": [
+              { "label": "Che è successo stavolta, hai dormito poco?", "next": "sonno" },
+              { "label": "Hai visto qualche brutto video o commento?", "next": "commento" },
+              { "label": "Dai, prova a guardare il mondo come Barce entusiasta lassù!", "next": "conforto" }
+            ]
+          },
+          "sonno": {
+            "lines": [
+              {
+                "id": "03_sonno_1",
+                "text": "Ho dormito tipo sei ore invece delle mie otto sacre... e con la campanella che tintinna sopra la testa è impossibile riprendersi.",
+                "audio": "audio/face_01/03_sonno_1.mp3",
+                "emotion": "tired",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.65, "brow_up": 0.15, "squint": 0.45, "head_nod": 0.35 },
+                "speech_energy": 0.35
+              },
+              {
+                "id": "04_sonno_2",
+                "text": "E poi stamattina è comparso pure un video tristissimo sul futuro del pianeta. Mi si è stretto il cuore sul serio.",
+                "audio": "audio/face_01/04_sonno_2.mp3",
+                "emotion": "pessimistic",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.85, "brow_up": 0.25, "squint": 0.25, "head_nod": 0.2 },
+                "speech_energy": 0.4
+              }
+            ],
+            "choices": [
+              { "label": "E quel commento cattivo che dicevi?", "next": "commento" },
+              { "label": "Senti un consiglio da Barce saggio sul retro", "jump_to_face": "face_11" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "commento": {
+            "lines": [
+              {
+                "id": "05_commento_1",
+                "text": "Qualcuno mi ha risposto in modo acido sotto a una cosa a cui tenevo... lo so che non dovrei badarci, ma io me la prendo sempre a cuore.",
+                "audio": "audio/face_01/05_commento_1.mp3",
+                "emotion": "sad",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.82, "brow_up": 0.35, "squint": 0.2, "head_nod": 0.15 },
+                "speech_energy": 0.45
+              },
+              {
+                "id": "06_commento_2",
+                "text": "Grazie che sei passato a farmi compagnia, sul serio. Basta una parola gentile per farmi respirare un po'.",
+                "audio": "audio/face_01/06_commento_2.mp3",
+                "emotion": "amused",
+                "expression": { "mood_pos": 0.35, "mood_neg": 0.2, "brow_up": 0.3, "squint": 0.1, "head_nod": 0.4 },
+                "speech_energy": 0.48
+              }
+            ],
+            "choices": [
+              { "label": "Tutto merito tuo che sei buono. Vuoi vedere Barce entusiasta?", "jump_to_face": "face_09" },
+              { "label": "Chissà cosa ne pensa Barce brontoloso accanto a te", "jump_to_face": "face_02" },
+              { "label": "Ricomincia da capo", "next": "intro" }
+            ]
+          },
+          "conforto": {
+            "lines": [
+              {
+                "id": "07_conforto_1",
+                "text": "Eh... quello lassù in cima è innamorato pure di un lampione, beato lui!",
+                "audio": "audio/face_01/07_conforto_1.mp3",
+                "emotion": "amused",
+                "expression": { "mood_pos": 0.45, "mood_neg": 0.15, "brow_up": 0.35, "squint": 0.1, "head_nod": 0.35 },
+                "speech_energy": 0.5
+              },
+              {
+                "id": "08_conforto_2",
+                "text": "Però hai ragione: magari stasera esco dal tronco col pensiero e mi vado a prendere una birra al bar più bello del mondo con lui.",
+                "audio": "audio/face_01/08_conforto_2.mp3",
+                "emotion": "neutral",
+                "expression": { "mood_pos": 0.5, "mood_neg": 0.05, "brow_up": 0.25, "squint": 0.1, "head_nod": 0.4 },
+                "speech_energy": 0.52
+              }
+            ],
+            "choices": [
+              { "label": "Vai subito da Barce entusiasta lassù!", "jump_to_face": "face_09" },
+              { "label": "Chiediamo un parere a Barce saggio", "jump_to_face": "face_11" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "face_02",
+      "name": "Barce brontoloso",
+      "short_title": "Il Mugugnone Perpetuo",
+      "archetype": "Brontolone di corteccia",
+      "ui_accent_color": "#b58b52",
+      "spatial_position": {
+        "tier": "centro",
+        "side": "lato destro (volto grande)",
+        "y_meters": 1.026,
+        "azimuth_deg": 72.9,
+        "neighbors": [
+          "Barce triste (accanto, 23 cm)",
+          "Barce saggio (sotto, 35 cm)",
+          "Barce ecoterrorista (sotto, 39 cm)",
+          "Campanella (sopra, 41 cm)",
+          "Barce elegante (sopra in nicchia)"
+        ]
+      },
+      "bio_and_lore": "È la scultura più grande e massiccia del tronco, con barba folta e sopracciglia aggrottate: la parte di Barce sempre infastidita da qualcosa. La giornata è più faticosa del previsto, sperava nelle salamelle e invece c'è solo la pasta.",
+      "traits": [
+        "Lamentoso ma bonario",
+        "Salamelle > pasta scondita",
+        "Irritabile senza 8 ore di sonno",
+        "Mugugna ad alta voce"
+      ],
+      "relationships": {
+        "face_04": "Barce elegante lassù nella sua nicchia fa il professore mentre io qui mi prendo tutte le correnti d'aria.",
+        "face_01": "Barce triste qui accanto sospira ogni tre minuti.",
+        "face_11": "Barce saggio dietro cerca sempre di fare il monaco zen con me."
+      },
+      "default_expression": {
+        "mood_pos": 0.0,
+        "mood_neg": 0.68,
+        "brow_up": 0.05,
+        "squint": 0.55,
+        "head_nod": 0.15
+      },
+      "dialogue": {
+        "start": "intro",
+        "nodes": {
+          "intro": {
+            "lines": [
+              {
+                "id": "01_saluto_1",
+                "text": "Ehm... proprio adesso dovevi cliccarmi? Non vedi che ho la giornata storta?",
+                "audio": "audio/face_02/01_saluto_1.mp3",
+                "emotion": "grumpy",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.72, "brow_up": 0.05, "squint": 0.65, "head_nod": 0.15 },
+                "speech_energy": 0.65
+              },
+              {
+                "id": "02_saluto_2",
+                "text": "C'è sempre qualcosa che non va, oh. Dimmi pure svelto che sono già affaticato di mio.",
+                "audio": "audio/face_02/02_saluto_2.mp3",
+                "emotion": "grumpy",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.65, "brow_up": 0.08, "squint": 0.55, "head_nod": 0.2 },
+                "speech_energy": 0.68
+              }
+            ],
+            "choices": [
+              { "label": "Cos'è successo? Ti hanno deluso per cena?", "next": "salamelle" },
+              { "label": "Ti aspettavi una giornata meno faticosa?", "next": "fatica" },
+              { "label": "Almeno il tuo vicino nella nicchia ti sta simpatico?", "next": "vicini" }
+            ]
+          },
+          "salamelle": {
+            "lines": [
+              {
+                "id": "03_salamelle_1",
+                "text": "Ecco, bravo, hai toccato il nervo scoperto! Io tutta la mattina sognavo due belle salamelle grigliate...",
+                "audio": "audio/face_02/03_salamelle_1.mp3",
+                "emotion": "grumpy",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.8, "brow_up": 0.1, "squint": 0.7, "head_nod": 0.25 },
+                "speech_energy": 0.75
+              },
+              {
+                "id": "04_salamelle_2",
+                "text": "E invece cosa trovo in tavola? Pasta! Solo pasta! Ma si può sapere perché non c'è mai quello che ti aspetti?!",
+                "audio": "audio/face_02/04_salamelle_2.mp3",
+                "emotion": "angry",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.85, "brow_up": 0.05, "squint": 0.75, "head_nod": 0.3 },
+                "speech_energy": 0.82
+              }
+            ],
+            "choices": [
+              { "label": "Dai, se ti serve una mano con la griglia ci penso io", "next": "fatica" },
+              { "label": "Andiamo a sentire cosa dice Barce elegante lassù", "jump_to_face": "face_04" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "fatica": {
+            "lines": [
+              {
+                "id": "05_fatica_1",
+                "text": "Non mi aspettavo proprio che oggi pesasse così tanto... già sono stanco morto, poi guarda che faccia gigante m'hanno scolpito qui sul fianco.",
+                "audio": "audio/face_02/05_fatica_1.mp3",
+                "emotion": "tired",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.6, "brow_up": 0.05, "squint": 0.6, "head_nod": 0.35 },
+                "speech_energy": 0.58
+              },
+              {
+                "id": "06_fatica_2",
+                "text": "Oh, sia chiaro: se tu hai bisogno di un consiglio o una mano io non mi tiro mai indietro... però intanto lasciami brontolare in pace.",
+                "audio": "audio/face_02/06_fatica_2.mp3",
+                "emotion": "amused",
+                "expression": { "mood_pos": 0.3, "mood_neg": 0.35, "brow_up": 0.15, "squint": 0.35, "head_nod": 0.3 },
+                "speech_energy": 0.65
+              }
+            ],
+            "choices": [
+              { "label": "Conosciamo meglio il tuo amico nella nicchia elegante!", "jump_to_face": "face_04" },
+              { "label": "Consola un attimo Barce triste qui accanto", "jump_to_face": "face_01" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "vicini": {
+            "lines": [
+              {
+                "id": "07_vicini_1",
+                "text": "Quello nella nicchia lassù sta comodo al coperto coi suoi baffi impomatati e le sue date della Guerra Fredda!",
+                "audio": "audio/face_02/07_vicini_1.mp3",
+                "emotion": "grumpy",
+                "expression": { "mood_pos": 0.05, "mood_neg": 0.7, "brow_up": 0.2, "squint": 0.55, "head_nod": 0.25 },
+                "speech_energy": 0.72
+              },
+              {
+                "id": "08_vicini_2",
+                "text": "E sotto di me c'è il saggio che mi predica la calma dell'Himalaya... facile parlare quando non hai voglia di salamelle!",
+                "audio": "audio/face_02/08_vicini_2.mp3",
+                "emotion": "grumpy",
+                "expression": { "mood_pos": 0.1, "mood_neg": 0.65, "brow_up": 0.1, "squint": 0.6, "head_nod": 0.2 },
+                "speech_energy": 0.74
+              }
+            ],
+            "choices": [
+              { "label": "Sali nella nicchia da Barce elegante", "jump_to_face": "face_04" },
+              { "label": "Vai dietro da Barce saggio", "jump_to_face": "face_11" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "face_03",
+      "name": "Barce pessimista",
+      "short_title": "La Cassandra del Basso",
+      "archetype": "Disilluso lucido e cupo",
+      "ui_accent_color": "#7b788e",
+      "spatial_position": {
+        "tier": "basso",
+        "side": "fronte basso (sotto Barce triste)",
+        "y_meters": 0.594,
+        "azimuth_deg": 15.9,
+        "neighbors": [
+          "Barce incazzato (sotto, 31 cm)",
+          "Barce saggio (sopra, 31 cm)",
+          "Barce triste (sopra, 44 cm)",
+          "Barce ecoterrorista (sopra, 46 cm)"
+        ]
+      },
+      "bio_and_lore": "Scolpito nella fascia bassa del fronte, guarda il mondo con lucida disillusione: la classe tecnocratica miliardaria controlla tutto tra interessi capitalisti e guerrafondai mentre l'ambiente muore.",
+      "traits": [
+        "Anti-tecnocratico e anti-capitalista",
+        "Ecologismo senza speranza",
+        "Deluso dall'umanità e dalla politica",
+        "Sarcasmo rassegnato"
+      ],
+      "relationships": {
+        "face_08": "Barce ecoterrorista vuole dare la spallata al sistema: ammiro la grinta, ma temo sia già tardi.",
+        "face_09": "Quello lassù in cima ha trovato 'il bar più bello del mondo'... beato lui che ci crede.",
+        "face_07": "Barce incazzato qui sotto almeno urla quello che io penso con freddezza."
+      },
+      "default_expression": {
+        "mood_pos": 0.0,
+        "mood_neg": 0.78,
+        "brow_up": 0.1,
+        "squint": 0.45,
+        "head_nod": 0.25
+      },
+      "dialogue": {
+        "start": "intro",
+        "nodes": {
+          "intro": {
+            "lines": [
+              {
+                "id": "01_saluto_1",
+                "text": "Ma guarda chi si vede... un altro umano curioso mentre là fuori va tutto esattamente a rotoli.",
+                "audio": "audio/face_03/01_saluto_1.mp3",
+                "emotion": "pessimistic",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.78, "brow_up": 0.1, "squint": 0.45, "head_nod": 0.2 },
+                "speech_energy": 0.55
+              },
+              {
+                "id": "02_saluto_2",
+                "text": "Siamo condannati tutti, fidati. Dimmi pure cosa volevi chiedermi prima che arrivi la prossima crisi globale.",
+                "audio": "audio/face_03/02_saluto_2.mp3",
+                "emotion": "pessimistic",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.82, "brow_up": 0.08, "squint": 0.5, "head_nod": 0.25 },
+                "speech_energy": 0.52
+              }
+            ],
+            "choices": [
+              { "label": "Perché sei così convinto che non ci sia più speranza?", "next": "tecnocrati" },
+              { "label": "Davvero non faresti mai un figlio in questo mondo?", "next": "figli" },
+              { "label": "Guarda che Barce entusiasta lassù dice che è tutto stupendo!", "next": "ottimisti" }
+            ]
+          },
+          "tecnocrati": {
+            "lines": [
+              {
+                "id": "03_tecnocrati_1",
+                "text": "Apri gli occhi! La classe tecnocratica miliardaria controlla tutto, e il mondo è gestito solo da interessi capitalisti e guerrafondai.",
+                "audio": "audio/face_03/03_tecnocrati_1.mp3",
+                "emotion": "pessimistic",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.85, "brow_up": 0.12, "squint": 0.55, "head_nod": 0.2 },
+                "speech_energy": 0.64
+              },
+              {
+                "id": "04_tecnocrati_2",
+                "text": "Dell'ambiente non importa davvero niente a nessuno di quelli che contano. Non c'è rimedio a tutto questo schifo.",
+                "audio": "audio/face_03/04_tecnocrati_2.mp3",
+                "emotion": "sad",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.8, "brow_up": 0.2, "squint": 0.4, "head_nod": 0.3 },
+                "speech_energy": 0.55
+              }
+            ],
+            "choices": [
+              { "label": "Ma scusa, Barce ecoterrorista qui sopra invece ci crede ancora!", "jump_to_face": "face_08" },
+              { "label": "E sulla questione dei figli cosa pensi?", "next": "figli" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "figli": {
+            "lines": [
+              {
+                "id": "05_figli_1",
+                "text": "Ma chi vorrebbe mai mettere al mondo un figlio in un pianeta messo così?! È pura follia.",
+                "audio": "audio/face_03/05_figli_1.mp3",
+                "emotion": "pessimistic",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.88, "brow_up": 0.18, "squint": 0.48, "head_nod": 0.22 },
+                "speech_energy": 0.6
+              },
+              {
+                "id": "06_figli_2",
+                "text": "Sono deluso dall'umanità, dalla politica, dalla società intera... almeno qui scolpito nel legno non pago l'affitto.",
+                "audio": "audio/face_03/06_figli_2.mp3",
+                "emotion": "pessimistic",
+                "expression": { "mood_pos": 0.05, "mood_neg": 0.72, "brow_up": 0.12, "squint": 0.45, "head_nod": 0.28 },
+                "speech_energy": 0.54
+              }
+            ],
+            "choices": [
+              { "label": "Forse serve la spallata di Barce ecoterrorista!", "jump_to_face": "face_08" },
+              { "label": "Scendi ancora un attimo da Barce incazzato", "jump_to_face": "face_07" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "ottimisti": {
+            "lines": [
+              {
+                "id": "07_ottimisti_1",
+                "text": "Quello lassù in cima ha appena scoperto 'il bar più bello del mondo'... beato lui che vive nella nebbia dell'entusiasmo.",
+                "audio": "audio/face_03/07_ottimisti_1.mp3",
+                "emotion": "grumpy",
+                "expression": { "mood_pos": 0.1, "mood_neg": 0.68, "brow_up": 0.15, "squint": 0.55, "head_nod": 0.2 },
+                "speech_energy": 0.58
+              },
+              {
+                "id": "08_ottimisti_2",
+                "text": "Se vuoi qualcuno che voglia davvero fare qualcosa invece di arrendersi, gira qui dietro e parla con il cinghiale ecoterrorista.",
+                "audio": "audio/face_03/08_ottimisti_2.mp3",
+                "emotion": "pessimistic",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.72, "brow_up": 0.1, "squint": 0.45, "head_nod": 0.25 },
+                "speech_energy": 0.56
+              }
+            ],
+            "choices": [
+              { "label": "Vai da Barce ecoterrorista!", "jump_to_face": "face_08" },
+              { "label": "Sali in cima da Barce entusiasta", "jump_to_face": "face_09" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "face_04",
+      "name": "Barce elegante",
+      "short_title": "Lo Storico in Nicchia",
+      "archetype": "Gentiluomo erudito",
+      "ui_accent_color": "#c9a55c",
+      "spatial_position": {
+        "tier": "medio-alto",
+        "side": "nicchia profonda lato destro",
+        "y_meters": 1.547,
+        "azimuth_deg": 87.7,
+        "neighbors": [
+          "Barce entusiasta (sopra, 27 cm)",
+          "Campanella (sotto, 29 cm)",
+          "Barce stanco (sopra, 30 cm)",
+          "Barce dolorante (sopra, 32 cm)",
+          "Barce brontoloso (sotto sul fianco destro)"
+        ]
+      },
+      "bio_and_lore": "Appartato in una nicchia profonda sul lato destro alto, con baffi lunghi impeccabili e il portamento da giacca e cravatta. Laureato in storia, memoria di ferro, caloroso e accogliente.",
+      "traits": [
+        "Raffinato, affabile e accogliente",
+        "Laureato in storia dalla memoria di ferro",
+        "Esperto di XX secolo e colonialismo italiano",
+        "Definizione precisa ma sempre cortese"
+      ],
+      "relationships": {
+        "face_02": "Il caro Barce brontoloso qui sotto mugugna per la pasta, ma ha un cuore d'oro.",
+        "face_09": "Barce entusiasta sopra di me cambia sport ogni mese: invidiabile vitalità!",
+        "face_03": "La storia dà molte ragioni a Barce pessimista, eppure capirla ci rende liberi."
+      },
+      "default_expression": {
+        "mood_pos": 0.55,
+        "mood_neg": 0.0,
+        "brow_up": 0.35,
+        "squint": 0.15,
+        "head_nod": 0.45
+      },
+      "dialogue": {
+        "start": "intro",
+        "nodes": {
+          "intro": {
+            "lines": [
+              {
+                "id": "01_saluto_1",
+                "text": "Buongiorno, caro ospite! Prego, si accomodi pure davanti al mio salottino scolpito nella nicchia.",
+                "audio": "audio/face_04/01_saluto_1.mp3",
+                "emotion": "refined",
+                "expression": { "mood_pos": 0.62, "mood_neg": 0.0, "brow_up": 0.35, "squint": 0.12, "head_nod": 0.45 },
+                "speech_energy": 0.6
+              },
+              {
+                "id": "02_saluto_2",
+                "text": "Come può notare dai baffi lunghi, qui vige il decoro di giacca e cravatta. Di che epoca storica le va di parlare oggi?",
+                "audio": "audio/face_04/02_saluto_2.mp3",
+                "emotion": "refined",
+                "expression": { "mood_pos": 0.58, "mood_neg": 0.0, "brow_up": 0.42, "squint": 0.15, "head_nod": 0.4 },
+                "speech_energy": 0.62
+              }
+            ],
+            "choices": [
+              { "label": "Spiegami qualcosa sulle malefatte del colonialismo italiano", "next": "colonialismo" },
+              { "label": "Raccontami un retroscena della Guerra Fredda o della 2ª Guerra Mondiale", "next": "guerra_fredda" },
+              { "label": "Come si sta qui dentro rispetto al resto del tronco?", "next": "nicchia" }
+            ]
+          },
+          "colonialismo": {
+            "lines": [
+              {
+                "id": "03_colonialismo_1",
+                "text": "Ah, tema cruciale che troppi manuali scolastici hanno edulcorato col mito degli 'italiani brava gente'.",
+                "audio": "audio/face_04/03_colonialismo_1.mp3",
+                "emotion": "wise",
+                "expression": { "mood_pos": 0.15, "mood_neg": 0.25, "brow_up": 0.35, "squint": 0.25, "head_nod": 0.45 },
+                "speech_energy": 0.65
+              },
+              {
+                "id": "04_colonialismo_2",
+                "text": "Dalla deportazione in Cirenaica all'uso dei gas proibiti in Etiopia nel 1935: conoscere con precisione quei crimini è un dovere morale, prima ancora che storico.",
+                "audio": "audio/face_04/04_colonialismo_2.mp3",
+                "emotion": "refined",
+                "expression": { "mood_pos": 0.1, "mood_neg": 0.3, "brow_up": 0.3, "squint": 0.2, "head_nod": 0.5 },
+                "speech_energy": 0.68
+              }
+            ],
+            "choices": [
+              { "label": "Affascinante e chiarissimo. Parliamo anche di Guerra Fredda!", "next": "guerra_fredda" },
+              { "label": "Senti invece che borbotta Barce brontoloso sotto di te", "jump_to_face": "face_02" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "guerra_fredda": {
+            "lines": [
+              {
+                "id": "05_guerrafredda_1",
+                "text": "Vede, la Guerra Fredda non fu mai davvero 'fredda': fu una scacchiera planetaria di colpi di Stato e guerre per procura tra Washington e Mosca.",
+                "audio": "audio/face_04/05_guerrafredda_1.mp3",
+                "emotion": "refined",
+                "expression": { "mood_pos": 0.45, "mood_neg": 0.05, "brow_up": 0.4, "squint": 0.2, "head_nod": 0.48 },
+                "speech_energy": 0.66
+              },
+              {
+                "id": "06_guerrafredda_2",
+                "text": "E spesso la definizione corretta di molti conflitti attuali nasce esattamente dalle crepe lasciate aperte dopo il 1945!",
+                "audio": "audio/face_04/06_guerrafredda_2.mp3",
+                "emotion": "wise",
+                "expression": { "mood_pos": 0.5, "mood_neg": 0.0, "brow_up": 0.45, "squint": 0.15, "head_nod": 0.52 },
+                "speech_energy": 0.65
+              }
+            ],
+            "choices": [
+              { "label": "E del colonialismo italiano cosa mi racconti?", "next": "colonialismo" },
+              { "label": "Passa a trovare il viaggiatore Barce saggio sul retro", "jump_to_face": "face_11" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "nicchia": {
+            "lines": [
+              {
+                "id": "07_nicchia_1",
+                "text": "È una posizione privilegiata, lo ammetto con un sorriso: riparo dal vento e ottima acustica quando suona la Campanella.",
+                "audio": "audio/face_04/07_nicchia_1.mp3",
+                "emotion": "amused",
+                "expression": { "mood_pos": 0.72, "mood_neg": 0.0, "brow_up": 0.4, "squint": 0.12, "head_nod": 0.45 },
+                "speech_energy": 0.62
+              },
+              {
+                "id": "08_nicchia_2",
+                "text": "L'unico difetto è il caro brontoloso qui al piano di sotto che si lamenta per la pasta mentre io cerco di studiare in santa pace.",
+                "audio": "audio/face_04/08_nicchia_2.mp3",
+                "emotion": "refined",
+                "expression": { "mood_pos": 0.55, "mood_neg": 0.05, "brow_up": 0.35, "squint": 0.18, "head_nod": 0.4 },
+                "speech_energy": 0.6
+              }
+            ],
+            "choices": [
+              { "label": "Scendi dal brontoloso al piano di sotto!", "jump_to_face": "face_02" },
+              { "label": "Scegli un tema storico", "next": "colonialismo" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "face_06",
+      "name": "Barce stanco",
+      "short_title": "Maledizione della Stamina",
+      "archetype": "Sfinito cronico",
+      "ui_accent_color": "#8f9b7c",
+      "spatial_position": {
+        "tier": "alto",
+        "side": "lato sinistra alto (lingua fuori)",
+        "y_meters": 1.627,
+        "azimuth_deg": 284.9,
+        "neighbors": [
+          "Barce entusiasta (accanto, 22 cm)",
+          "Barce dolorante (sopra, 26 cm)",
+          "Barce elegante (sotto, 30 cm)",
+          "Campanella (sotto, 32 cm)"
+        ]
+      },
+      "bio_and_lore": "Occhi semichiusi e lingua a penzoloni sul lato sinistro alto: ha appena finito una sessione di parkour nel parchetto dietro casa (o corso 50 metri) ed è colpito dalla maledizione della stamina: si stanca anche riposando.",
+      "traits": [
+        "Ansimante e privo di fiato",
+        "Maledizione della stamina",
+        "50 metri = ultramaratona",
+        "Lingua fuori perenne"
+      ],
+      "relationships": {
+        "face_09": "Barce entusiasta è a 22 centimetri da me che vuole provare un nuovo sport... mi viene l'asma solo a sentirlo.",
+        "face_10": "Barce dolorante urla quassù per ogni graffio, io voglio solo dormire.",
+        "face_05": "Quando suona la Campanella mi leva le ultime energie nervose."
+      },
+      "default_expression": {
+        "mood_pos": 0.0,
+        "mood_neg": 0.35,
+        "brow_up": 0.0,
+        "squint": 0.65,
+        "head_nod": 0.45
+      },
+      "dialogue": {
+        "start": "intro",
+        "nodes": {
+          "intro": {
+            "lines": [
+              {
+                "id": "01_saluto_1",
+                "text": "Uff... fiuuu... aspetta un attimo che mi devo riprendere...",
+                "audio": "audio/face_06/01_saluto_1.mp3",
+                "emotion": "tired",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.38, "brow_up": 0.0, "squint": 0.72, "head_nod": 0.5 },
+                "speech_energy": 0.3
+              },
+              {
+                "id": "02_saluto_2",
+                "text": "Ho appena fatto parkour nel parchetto dietro casa... o forse ho corso cinquanta metri. C'hai dell'acqua per caso?",
+                "audio": "audio/face_06/02_saluto_2.mp3",
+                "emotion": "tired",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.42, "brow_up": 0.05, "squint": 0.68, "head_nod": 0.48 },
+                "speech_energy": 0.34
+              }
+            ],
+            "choices": [
+              { "label": "Ma scusa, 50 metri non sono neanche un isolato!", "next": "stamina" },
+              { "label": "Com'era il parkour al parchetto?", "next": "parkour" },
+              { "label": "Come fai a resistere accanto a Barce entusiasta?", "next": "vicino_entusiasta" }
+            ]
+          },
+          "stamina": {
+            "lines": [
+              {
+                "id": "03_stamina_1",
+                "text": "Eh facile dirlo per te... nessuno m'aveva avvisato della reale durata di sta escursione mortale.",
+                "audio": "audio/face_06/03_stamina_1.mp3",
+                "emotion": "tired",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.48, "brow_up": 0.0, "squint": 0.78, "head_nod": 0.52 },
+                "speech_energy": 0.32
+              },
+              {
+                "id": "04_stamina_2",
+                "text": "Io sono colpito dalla maledizione della stamina: giuro su tutto che mi stanco persino mentre sto sdraiato a riposare...",
+                "audio": "audio/face_06/04_stamina_2.mp3",
+                "emotion": "pained",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.55, "brow_up": 0.1, "squint": 0.75, "head_nod": 0.45 },
+                "speech_energy": 0.36
+              }
+            ],
+            "choices": [
+              { "label": "Vai a dormire 8 ore, va'! Intanto sento Barce entusiasta", "jump_to_face": "face_09" },
+              { "label": "Almeno stai meglio di Barce dolorante sopra la tua testa", "jump_to_face": "face_10" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "parkour": {
+            "lines": [
+              {
+                "id": "05_parkour_1",
+                "text": "Sono saltato giù da una panchina di trenta centimetri... e adesso ho i polpacci completamente di pietra.",
+                "audio": "audio/face_06/05_parkour_1.mp3",
+                "emotion": "tired",
+                "expression": { "mood_pos": 0.05, "mood_neg": 0.4, "brow_up": 0.05, "squint": 0.7, "head_nod": 0.5 },
+                "speech_energy": 0.35
+              },
+              {
+                "id": "06_parkour_2",
+                "text": "Senti, adesso sto fermo nel legno per tre settimane di recupero attivo... non cliccarmi troppo forte.",
+                "audio": "audio/face_06/06_parkour_2.mp3",
+                "emotion": "tired",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.35, "brow_up": 0.0, "squint": 0.8, "head_nod": 0.55 },
+                "speech_energy": 0.28
+              }
+            ],
+            "choices": [
+              { "label": "Guarda Barce dolorante qui sopra se sta messo peggio!", "jump_to_face": "face_10" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "vicino_entusiasta": {
+            "lines": [
+              {
+                "id": "07_vicino_1",
+                "text": "È letteralmente a ventidue centimetri da me... ogni mese cambia lo sport della vita e pretende pure di spiegarmelo.",
+                "audio": "audio/face_06/07_vicino_1.mp3",
+                "emotion": "tired",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.45, "brow_up": 0.08, "squint": 0.68, "head_nod": 0.45 },
+                "speech_energy": 0.36
+              },
+              {
+                "id": "08_vicino_2",
+                "text": "Vai a parlarci tu un attimo, ti prego, così io nel frattempo provo a chiudere gli occhi per cinque minuti...",
+                "audio": "audio/face_06/08_vicino_2.mp3",
+                "emotion": "tired",
+                "expression": { "mood_pos": 0.05, "mood_neg": 0.35, "brow_up": 0.0, "squint": 0.85, "head_nod": 0.6 },
+                "speech_energy": 0.28
+              }
+            ],
+            "choices": [
+              { "label": "Okay, riposati! Salto da Barce entusiasta", "jump_to_face": "face_09" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "face_07",
+      "name": "Barce incazzato",
+      "short_title": "Il Demone della Base",
+      "archetype": "Ira cieca ed esplosiva",
+      "ui_accent_color": "#d94f3d",
+      "spatial_position": {
+        "tier": "basso (base)",
+        "side": "sinistra basso (il più vicino al suolo, volto cornuto)",
+        "y_meters": 0.496,
+        "azimuth_deg": 276.2,
+        "neighbors": [
+          "Barce pessimista (sopra, 31 cm)",
+          "Barce saggio (sopra, 32 cm)",
+          "Barce ecoterrorista (sopra le corna, 39 cm)"
+        ]
+      },
+      "bio_and_lore": "È il volto cornuto incastrato alla base del tronco, sotto il muso di Barce ecoterrorista. Pura rabbia profonda che mai si placa: impreca e tira parolacce a raffica, quasi impossibile farci un discorso calmo — per fortuna non ha le mani.",
+      "traits": [
+        "Rabbia feroce permanente",
+        "Parolacce e imprecazioni a raffica",
+        "Incarna il lato esplosivo di Barce",
+        "Meno male che è inchiodato nel legno senza mani"
+      ],
+      "relationships": {
+        "face_08": "Quel cinghiale ecoterrorista m'ha piazzato il muso dritto sulle corna!",
+        "face_03": "Barce pessimista laggiù accanto non sorride mai, almeno quello.",
+        "face_11": "Il saggio dietro prova a farmi respirare... ma quale cazzo di respiro zen?!"
+      },
+      "default_expression": {
+        "mood_pos": 0.0,
+        "mood_neg": 1.0,
+        "brow_up": 0.0,
+        "squint": 0.85,
+        "head_nod": 0.35
+      },
+      "dialogue": {
+        "start": "intro",
+        "nodes": {
+          "intro": {
+            "lines": [
+              {
+                "id": "01_saluto_1",
+                "text": "OH, MA PORCA PUTTANA! Chi cazzo osa cliccarmi fin quaggiù nella polvere?!",
+                "audio": "audio/face_07/01_saluto_1.mp3",
+                "emotion": "angry",
+                "expression": { "mood_pos": 0.0, "mood_neg": 1.0, "brow_up": 0.0, "squint": 0.9, "head_nod": 0.4 },
+                "speech_energy": 0.98
+              },
+              {
+                "id": "02_saluto_2",
+                "text": "Ho le corna incastrate sotto quel cinghiale lassù e tu vieni pure a rompere i coglioni?! Parla svelto, vaffanculo!",
+                "audio": "audio/face_07/02_saluto_2.mp3",
+                "emotion": "angry",
+                "expression": { "mood_pos": 0.0, "mood_neg": 1.0, "brow_up": 0.0, "squint": 0.88, "head_nod": 0.35 },
+                "speech_energy": 1.0
+              }
+            ],
+            "choices": [
+              { "label": "Ehi, cerca un attimo di calmarti...", "next": "calmati" },
+              { "label": "Che faresti se avessi due mani per dieci minuti?", "next": "mani" },
+              { "label": "Come ci sei finito incastrato sotto Barce ecoterrorista?", "next": "corna" }
+            ]
+          },
+          "calmati": {
+            "lines": [
+              {
+                "id": "03_calmati_1",
+                "text": "CALMATI STO CAZZO!! Prova te a stare a quaranta centimetri da terra con due tonnellate di quercia sul collo!!",
+                "audio": "audio/face_07/03_calmati_1.mp3",
+                "emotion": "angry",
+                "expression": { "mood_pos": 0.0, "mood_neg": 1.0, "brow_up": 0.0, "squint": 0.95, "head_nod": 0.45 },
+                "speech_energy": 1.0
+              },
+              {
+                "id": "04_calmati_2",
+                "text": "E tutte le mattine mi sveglio che non ho dormito otto ore per colpa di qualche tarlo di merda! Porca troia che nervi!!",
+                "audio": "audio/face_07/04_calmati_2.mp3",
+                "emotion": "angry",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.96, "brow_up": 0.0, "squint": 0.9, "head_nod": 0.38 },
+                "speech_energy": 0.95
+              }
+            ],
+            "choices": [
+              { "label": "E se avessi le mani?", "next": "mani" },
+              { "label": "Fatti calmare un secondo da Barce saggio dietro di te", "jump_to_face": "face_11" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "mani": {
+            "lines": [
+              {
+                "id": "05_mani_1",
+                "text": "Ringrazia il cielo che sono scolpito nel legno! Se solo avessi due mani uscirei da sto cazzo di tronco in trenta secondi!",
+                "audio": "audio/face_07/05_mani_1.mp3",
+                "emotion": "angry",
+                "expression": { "mood_pos": 0.0, "mood_neg": 1.0, "brow_up": 0.0, "squint": 0.92, "head_nod": 0.42 },
+                "speech_energy": 0.98
+              },
+              {
+                "id": "06_mani_2",
+                "text": "Prenderei quella maledetta campanella lassù e la butterei direttamente nel fiume! Mi avete rotto il cazzo tutti quanti!!",
+                "audio": "audio/face_07/06_mani_2.mp3",
+                "emotion": "angry",
+                "expression": { "mood_pos": 0.0, "mood_neg": 1.0, "brow_up": 0.0, "squint": 0.95, "head_nod": 0.45 },
+                "speech_energy": 1.0
+              }
+            ],
+            "choices": [
+              { "label": "Vai a dirlo in faccia a Barce ecoterrorista sopra le tue corna!", "jump_to_face": "face_08" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "corna": {
+            "lines": [
+              {
+                "id": "07_corna_1",
+                "text": "Guarda lassù! Quel cinghiale ecoterrorista m'ha piantato il grugno dritto sopra le corna e non smette un secondo di fare comizi!",
+                "audio": "audio/face_07/07_corna_1.mp3",
+                "emotion": "angry",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.96, "brow_up": 0.0, "squint": 0.88, "head_nod": 0.36 },
+                "speech_energy": 0.94
+              },
+              {
+                "id": "08_corna_2",
+                "text": "Che due palle colossali, va' a rompere le scatole a lui invece di fissare me!",
+                "audio": "audio/face_07/08_corna_2.mp3",
+                "emotion": "angry",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.94, "brow_up": 0.0, "squint": 0.85, "head_nod": 0.3 },
+                "speech_energy": 0.92
+              }
+            ],
+            "choices": [
+              { "label": "Ricevuto! Salgo da Barce ecoterrorista", "jump_to_face": "face_08" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "face_08",
+      "name": "Barce ecoterrorista",
+      "short_title": "Il Cinghiale Ribelle",
+      "archetype": "Attivista radicale teatrale",
+      "ui_accent_color": "#5ca35d",
+      "spatial_position": {
+        "tier": "medio-basso",
+        "side": "sinistra-retro (muso sporgente)",
+        "y_meters": 0.869,
+        "azimuth_deg": 242.3,
+        "neighbors": [
+          "Barce saggio (sotto-retro, 23 cm)",
+          "Barce triste (sopra, 36 cm)",
+          "Barce brontoloso (sopra, 39 cm)",
+          "Barce incazzato (sotto sulle corna, 39 cm)"
+        ]
+      },
+      "bio_and_lore": "Scolpito con un grugno sporgente appena sopra le corna di Barce incazzato: il mondo è condannato A MENO CHE non facciamo qualcosa adesso. Incita alle manifestazioni a volto coperto per dare una bella spallata al sistema.",
+      "traits": [
+        "Attivista ambientalista irriducibile",
+        "Corteo rigorosamente a volto coperto",
+        "Una bella spallata al sistema",
+        "Combattivo e generoso"
+      ],
+      "relationships": {
+        "face_03": "Barce pessimista ha ragione sull'analisi, ma piangersi addosso non salva un bosco!",
+        "face_07": "Barce incazzato qui sotto avrebbe la rabbia giusta, se solo la usasse contro le lobby fossili.",
+        "face_11": "Il saggio dietro medita mentre i ghiacciai fondono!"
+      },
+      "default_expression": {
+        "mood_pos": 0.0,
+        "mood_neg": 0.65,
+        "brow_up": 0.25,
+        "squint": 0.55,
+        "head_nod": 0.35
+      },
+      "dialogue": {
+        "start": "intro",
+        "nodes": {
+          "intro": {
+            "lines": [
+              {
+                "id": "01_saluto_1",
+                "text": "Ehi! Finalmente qualcuno che gira lo sguardo da questa parte del tronco!",
+                "audio": "audio/face_08/01_saluto_1.mp3",
+                "emotion": "rebellious",
+                "expression": { "mood_pos": 0.05, "mood_neg": 0.55, "brow_up": 0.35, "squint": 0.45, "head_nod": 0.4 },
+                "speech_energy": 0.85
+              },
+              {
+                "id": "02_saluto_2",
+                "text": "Ascoltami bene: il mondo è condannato... A MENO CHE non ci muoviamo adesso! E non si mette in moto da solo!",
+                "audio": "audio/face_08/02_saluto_2.mp3",
+                "emotion": "rebellious",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.72, "brow_up": 0.25, "squint": 0.6, "head_nod": 0.45 },
+                "speech_energy": 0.9
+              }
+            ],
+            "choices": [
+              { "label": "Cosa intendi esattamente con 'fare qualcosa'?", "next": "spallata" },
+              { "label": "Barce pessimista dice che ormai è tutto finito...", "next": "pessimista" },
+              { "label": "E Barce incazzato incastrato sotto al tuo grugno?", "next": "incazzato" }
+            ]
+          },
+          "spallata": {
+            "lines": [
+              {
+                "id": "03_spallata_1",
+                "text": "Serve una bella spallata a sto sistema che ci schiaccia! Tutti alle manifestazioni — rigorosamente a volto coperto di corteccia e passamontagna!",
+                "audio": "audio/face_08/03_spallata_1.mp3",
+                "emotion": "rebellious",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.75, "brow_up": 0.3, "squint": 0.65, "head_nod": 0.45 },
+                "speech_energy": 0.92
+              },
+              {
+                "id": "04_spallata_2",
+                "text": "La speranza c'è, ma con le buone maniere e i tavoli tecnici non hanno mai spostato una virgola!",
+                "audio": "audio/face_08/04_spallata_2.mp3",
+                "emotion": "angry",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.8, "brow_up": 0.2, "squint": 0.68, "head_nod": 0.4 },
+                "speech_energy": 0.9
+              }
+            ],
+            "choices": [
+              { "label": "Parlane faccia a faccia con Barce pessimista sul fronte!", "jump_to_face": "face_03" },
+              { "label": "Senti invece la filosofia di Barce saggio qui dietro", "jump_to_face": "face_11" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "pessimista": {
+            "lines": [
+              {
+                "id": "05_pessimista_1",
+                "text": "Quello là sotto ha ragione su tutta la linea riguardo ai miliardiari... ma rassegnarsi è il regalo più grande che puoi fare al nemico!",
+                "audio": "audio/face_08/05_pessimista_1.mp3",
+                "emotion": "rebellious",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.68, "brow_up": 0.3, "squint": 0.55, "head_nod": 0.38 },
+                "speech_energy": 0.86
+              },
+              {
+                "id": "06_pessimista_2",
+                "text": "Se non scendi in piazza finché sei in tempo, allora sì che abbiamo già perso in partenza.",
+                "audio": "audio/face_08/06_pessimista_2.mp3",
+                "emotion": "rebellious",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.7, "brow_up": 0.25, "squint": 0.6, "head_nod": 0.42 },
+                "speech_energy": 0.88
+              }
+            ],
+            "choices": [
+              { "label": "Scendi sul fronte da Barce pessimista", "jump_to_face": "face_03" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "incazzato": {
+            "lines": [
+              {
+                "id": "07_incazzato_1",
+                "text": "Aha! Quel demone qua sotto ha la carica esplosiva giusta per un corteo intero!",
+                "audio": "audio/face_08/07_incazzato_1.mp3",
+                "emotion": "amused",
+                "expression": { "mood_pos": 0.3, "mood_neg": 0.35, "brow_up": 0.35, "squint": 0.4, "head_nod": 0.4 },
+                "speech_energy": 0.82
+              },
+              {
+                "id": "08_incazzato_2",
+                "text": "Peccato che sprechi il novanta per cento delle bestemmie contro la campanella invece che contro le multinazionali fossili!",
+                "audio": "audio/face_08/08_incazzato_2.mp3",
+                "emotion": "rebellious",
+                "expression": { "mood_pos": 0.15, "mood_neg": 0.55, "brow_up": 0.25, "squint": 0.55, "head_nod": 0.35 },
+                "speech_energy": 0.86
+              }
+            ],
+            "choices": [
+              { "label": "Scendi proprio sotto le tue corna da Barce incazzato!", "jump_to_face": "face_07" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "face_09",
+      "name": "Barce entusiasta",
+      "short_title": "L'Esaltato del Bosco",
+      "archetype": "Entusiasta incontenibile",
+      "ui_accent_color": "#f0a943",
+      "spatial_position": {
+        "tier": "cima",
+        "side": "fronte cima (sopra la Campanella)",
+        "y_meters": 1.665,
+        "azimuth_deg": 353.1,
+        "neighbors": [
+          "Barce stanco (accanto, 22 cm)",
+          "Barce elegante (sotto, 27 cm)",
+          "Campanella (sotto, 29 cm)",
+          "Barce dolorante (accanto, 39 cm)"
+        ]
+      },
+      "bio_and_lore": "Scolpito in cima al fronte con un sorriso perenne: è esaltato, gasato, innamorato ogni volta di qualcosa — il bar più bello del mondo, lo sport della vita che cambia ogni mese o l'ultimo viaggio in Marocco. Sempre con immensa dolcezza.",
+      "traits": [
+        "Iper-entusiasta e gasatissimo",
+        "Hobby definitivo nuovo ogni mese",
+        "Innamorato del Marocco e dei bei bar",
+        "Dolce e affettuoso con tutti"
+      ],
+      "relationships": {
+        "face_06": "Barce stanco qui a 22 cm sbuffa sempre, ma appena gli spiego il mio nuovo sport si gasa pure lui!",
+        "face_05": "Quando suona la Campanella sotto il mento sembra una festa in piazza a Marrakech!",
+        "face_03": "Barce pessimista giù in basso avrebbe bisogno di una serata al bar più bello del mondo."
+      },
+      "default_expression": {
+        "mood_pos": 0.9,
+        "mood_neg": 0.0,
+        "brow_up": 0.75,
+        "squint": 0.05,
+        "head_nod": 0.3
+      },
+      "dialogue": {
+        "start": "intro",
+        "nodes": {
+          "intro": {
+            "lines": [
+              {
+                "id": "01_saluto_1",
+                "text": "OHHH CIAO!! Che bello incredibile che sei passato quassù!!",
+                "audio": "audio/face_09/01_saluto_1.mp3",
+                "emotion": "excited",
+                "expression": { "mood_pos": 0.95, "mood_neg": 0.0, "brow_up": 0.82, "squint": 0.05, "head_nod": 0.45 },
+                "speech_energy": 0.95
+              },
+              {
+                "id": "02_saluto_2",
+                "text": "Non puoi capire! Ho appena trovato il bar più bello del mondo — no aspetta, il mondo è PURA MERAVIGLIA oggi!",
+                "audio": "audio/face_09/02_saluto_2.mp3",
+                "emotion": "excited",
+                "expression": { "mood_pos": 1.0, "mood_neg": 0.0, "brow_up": 0.85, "squint": 0.05, "head_nod": 0.5 },
+                "speech_energy": 0.98
+              }
+            ],
+            "choices": [
+              { "label": "Raccontami di sto bar più bello del mondo!", "next": "bar" },
+              { "label": "Qual è lo sport della tua vita QUESTO mese?", "next": "sport" },
+              { "label": "E del viaggio in Marocco cosa mi dici?", "next": "marocco" }
+            ]
+          },
+          "bar": {
+            "lines": [
+              {
+                "id": "03_bar_1",
+                "text": "Luci soffuse pazzesche, musica assurda, gestore simpaticissimo: ci devo portare tutta la compagnia questa settimana, giuro!",
+                "audio": "audio/face_09/03_bar_1.mp3",
+                "emotion": "excited",
+                "expression": { "mood_pos": 0.92, "mood_neg": 0.0, "brow_up": 0.75, "squint": 0.05, "head_nod": 0.4 },
+                "speech_energy": 0.92
+              },
+              {
+                "id": "04_bar_2",
+                "text": "Sul serio, mi vuoi un bene dell'anima ad ascoltarmi sempre così! Sei un grande!",
+                "audio": "audio/face_09/04_bar_2.mp3",
+                "emotion": "amused",
+                "expression": { "mood_pos": 0.95, "mood_neg": 0.0, "brow_up": 0.65, "squint": 0.1, "head_nod": 0.45 },
+                "speech_energy": 0.88
+              }
+            ],
+            "choices": [
+              { "label": "Ma invece lo sport della vita di questo mese?", "next": "sport" },
+              { "label": "Prova a convincere Barce stanco qui a fianco!", "jump_to_face": "face_06" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "sport": {
+            "lines": [
+              {
+                "id": "05_sport_1",
+                "text": "ALLORA, ascolta: ho capito che il padel è superato, questo mese mi sono innamorato perdutamente dell'arrampicata — anzi no, del kayak fluviale!",
+                "audio": "audio/face_09/05_sport_1.mp3",
+                "emotion": "excited",
+                "expression": { "mood_pos": 0.9, "mood_neg": 0.0, "brow_up": 0.88, "squint": 0.05, "head_nod": 0.5 },
+                "speech_energy": 0.96
+              },
+              {
+                "id": "06_sport_2",
+                "text": "Ho già guardato tre zaini tecnici ieri notte... stavolta è quello definitivo per tutta la vita, giuro! (Almeno fino al mese prossimo).",
+                "audio": "audio/face_09/06_sport_2.mp3",
+                "emotion": "amused",
+                "expression": { "mood_pos": 0.95, "mood_neg": 0.0, "brow_up": 0.7, "squint": 0.15, "head_nod": 0.4 },
+                "speech_energy": 0.9
+              }
+            ],
+            "choices": [
+              { "label": "Chiediamo al povero Barce stanco qui accanto se viene!", "jump_to_face": "face_06" },
+              { "label": "E il Marocco?!", "next": "marocco" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "marocco": {
+            "lines": [
+              {
+                "id": "07_marocco_1",
+                "text": "IL MAROCCO?! Non esiste niente di meglio al mondo!! I colori dei mercati, il tè alla menta, il cielo del deserto la notte...",
+                "audio": "audio/face_09/07_marocco_1.mp3",
+                "emotion": "surprised",
+                "expression": { "mood_pos": 0.98, "mood_neg": 0.0, "brow_up": 0.9, "squint": 0.0, "head_nod": 0.55 },
+                "speech_energy": 0.95
+              },
+              {
+                "id": "08_marocco_2",
+                "text": "E se vuoi il racconto più profondo su quando ci sono andato con Sara, gira dietro il tronco da Barce saggio: ti scioglie il cuore!",
+                "audio": "audio/face_09/08_marocco_2.mp3",
+                "emotion": "excited",
+                "expression": { "mood_pos": 0.9, "mood_neg": 0.0, "brow_up": 0.65, "squint": 0.1, "head_nod": 0.45 },
+                "speech_energy": 0.86
+              }
+            ],
+            "choices": [
+              { "label": "Vai dietro da Barce saggio!", "jump_to_face": "face_11" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "face_10",
+      "name": "Barce dolorante",
+      "short_title": "Il Martire del Ditone",
+      "archetype": "Iper-sensibile fisico",
+      "ui_accent_color": "#c97468",
+      "spatial_position": {
+        "tier": "cima (sommità)",
+        "side": "retro-sinistra cima (il punto più alto)",
+        "y_meters": 1.722,
+        "azimuth_deg": 202.6,
+        "neighbors": [
+          "Barce stanco (sotto, 26 cm)",
+          "Barce elegante (sotto, 32 cm)",
+          "Barce entusiasta (accanto, 39 cm)"
+        ]
+      },
+      "bio_and_lore": "Sulla sommità retro-sinistra: ditone sbattuto = urlo lancinante, leggero mal di pancia = agonia terminale, doccia appena più calda = urla sguaiate. La sofferenza fisica è tutta la sua vita.",
+      "traits": [
+        "Urla per una doccia a 38 gradi",
+        "Ditone sbattuto contro i mobili",
+        "Mal di pancia drammatici",
+        "Melodramma fisico continuo"
+      ],
+      "relationships": {
+        "face_06": "Barce stanco si lamenta di due rampe di scale, ma non sa cos'è una fitta vera!",
+        "face_09": "Barce entusiasta urla di fianco e mi fa rimbombare la cervicale.",
+        "face_11": "Il saggio dice che il dolore è passeggero... intanto la doccia scottava!"
+      },
+      "default_expression": {
+        "mood_pos": 0.0,
+        "mood_neg": 0.82,
+        "brow_up": 0.4,
+        "squint": 0.85,
+        "head_nod": 0.15
+      },
+      "dialogue": {
+        "start": "intro",
+        "nodes": {
+          "intro": {
+            "lines": [
+              {
+                "id": "01_saluto_1",
+                "text": "AHIA! Piano... piano col click che mi parte una fitta su tutta la cervicale!!",
+                "audio": "audio/face_10/01_saluto_1.mp3",
+                "emotion": "pained",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.88, "brow_up": 0.42, "squint": 0.88, "head_nod": 0.15 },
+                "speech_energy": 0.86
+              },
+              {
+                "id": "02_saluto_2",
+                "text": "Se solo non fossi legno solido mi sarei già accasciato sul pavimento cinque minuti fa... giuro che sto morendo.",
+                "audio": "audio/face_10/02_saluto_2.mp3",
+                "emotion": "pained",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.82, "brow_up": 0.45, "squint": 0.82, "head_nod": 0.2 },
+                "speech_energy": 0.78
+              }
+            ],
+            "choices": [
+              { "label": "Ma cos'hai fatto stavolta, hai sbattuto il ditone?!", "next": "ditone" },
+              { "label": "È quel famoso mal di pancia mortale?", "next": "pancia" },
+              { "label": "Dimmi che non è la storia della doccia troppo calda...", "next": "doccia" }
+            ]
+          },
+          "ditone": {
+            "lines": [
+              {
+                "id": "03_ditone_1",
+                "text": "SÌ!! Ho centrato in pieno lo spigolo del comodino col ditone del piede! Ho lanciato un urlo che hanno sentito pure i piccioni in piazza!",
+                "audio": "audio/face_10/03_ditone_1.mp3",
+                "emotion": "pained",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.94, "brow_up": 0.48, "squint": 0.92, "head_nod": 0.25 },
+                "speech_energy": 0.92
+              },
+              {
+                "id": "04_ditone_2",
+                "text": "C'avevo le lacrime vere... un dolore accecante per almeno quattro minuti buoni. Non auguro sto strazio a nessuno.",
+                "audio": "audio/face_10/04_ditone_2.mp3",
+                "emotion": "sad",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.8, "brow_up": 0.4, "squint": 0.75, "head_nod": 0.2 },
+                "speech_energy": 0.72
+              }
+            ],
+            "choices": [
+              { "label": "Poverino! E la doccia invece com'era stamattina?", "next": "doccia" },
+              { "label": "Controlla se Barce stanco qui sotto è sopravvissuto", "jump_to_face": "face_06" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "pancia": {
+            "lines": [
+              {
+                "id": "05_pancia_1",
+                "text": "Sento un pizzicotto qui a sinistra dello stomaco... io secondo me stavolta non supero la nottata, sul serio.",
+                "audio": "audio/face_10/05_pancia_1.mp3",
+                "emotion": "pained",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.86, "brow_up": 0.42, "squint": 0.85, "head_nod": 0.15 },
+                "speech_energy": 0.75
+              },
+              {
+                "id": "06_pancia_2",
+                "text": "Chiamatemi una borsa dell'acqua calda — anzi no, tiepida che se scotta parto di nuovo con le urla sguaiate!",
+                "audio": "audio/face_10/06_pancia_2.mp3",
+                "emotion": "pained",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.8, "brow_up": 0.45, "squint": 0.8, "head_nod": 0.2 },
+                "speech_energy": 0.78
+              }
+            ],
+            "choices": [
+              { "label": "A proposito di acqua che scotta... la doccia?", "next": "doccia" },
+              { "label": "Passa da Barce stanco che dorme qui sotto", "jump_to_face": "face_06" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "doccia": {
+            "lines": [
+              {
+                "id": "07_doccia_1",
+                "text": "UN GRADO!! L'acqua era letteralmente UN GRADO più calda del mio livello perfetto e io sembravo finito nella lava del Vesuvio!",
+                "audio": "audio/face_10/07_doccia_1.mp3",
+                "emotion": "angry",
+                "expression": { "mood_pos": 0.0, "mood_neg": 0.92, "brow_up": 0.35, "squint": 0.9, "head_nod": 0.3 },
+                "speech_energy": 0.94
+              },
+              {
+                "id": "08_doccia_2",
+                "text": "La sofferenza fisica è tutta la mia vita... per fortuna almeno qui sul tronco non c'è il miscelatore.",
+                "audio": "audio/face_10/08_doccia_2.mp3",
+                "emotion": "pained",
+                "expression": { "mood_pos": 0.05, "mood_neg": 0.75, "brow_up": 0.38, "squint": 0.78, "head_nod": 0.2 },
+                "speech_energy": 0.7
+              }
+            ],
+            "choices": [
+              { "label": "Scendi da Barce saggio per ritrovare un po' di zen", "jump_to_face": "face_11" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "face_11",
+      "name": "Barce saggio",
+      "short_title": "Il Viaggiatore dell'Anima",
+      "archetype": "Saggio esperienziale",
+      "ui_accent_color": "#58a8a3",
+      "spatial_position": {
+        "tier": "basso",
+        "side": "retro esatto (tra le crepe verticali)",
+        "y_meters": 0.73,
+        "azimuth_deg": 179.1,
+        "neighbors": [
+          "Barce ecoterrorista (sopra, 23 cm)",
+          "Barce pessimista (sotto, 31 cm)",
+          "Barce incazzato (sotto, 32 cm)",
+          "Barce brontoloso (sopra-destra, 35 cm)"
+        ]
+      },
+      "bio_and_lore": "Sul retro esatto del tronco custodisce la maturità sorprendente dei suoi 28 anni vissuti sulla pelle: Giappone in solitaria, Marocco con la sua amata Sara, deserto della Namibia, vetta dell'Himalaya.",
+      "traits": [
+        "Profondo e centrato a soli 28 anni",
+        "Viaggiatore vero sulla propria pelle",
+        "Amico eccellente che non si tira mai indietro",
+        "Consigli di vita autentici"
+      ],
+      "relationships": {
+        "face_08": "Barce ecoterrorista ha ragione a lottare, ma la lucidità conta più della rabbia cieca.",
+        "face_07": "Al demone qui sotto ricordo sempre che nessuna tempesta dura quanto una montagna.",
+        "face_01": "Barce triste davanti merita sempre una parola calda da amico."
+      },
+      "default_expression": {
+        "mood_pos": 0.35,
+        "mood_neg": 0.0,
+        "brow_up": 0.2,
+        "squint": 0.35,
+        "head_nod": 0.45
+      },
+      "dialogue": {
+        "start": "intro",
+        "nodes": {
+          "intro": {
+            "lines": [
+              {
+                "id": "01_saluto_1",
+                "text": "Mi hai trovato persino qui dietro, tra queste crepe verticali... benvenuto, amico mio.",
+                "audio": "audio/face_11/01_saluto_1.mp3",
+                "emotion": "wise",
+                "expression": { "mood_pos": 0.42, "mood_neg": 0.0, "brow_up": 0.25, "squint": 0.3, "head_nod": 0.48 },
+                "speech_energy": 0.52
+              },
+              {
+                "id": "02_saluto_2",
+                "text": "Nei miei ventott'anni ho visto mezzo mondo sulla mia pelle: cosa stai cercando oggi, una storia di viaggio o un consiglio sincero?",
+                "audio": "audio/face_11/02_saluto_2.mp3",
+                "emotion": "wise",
+                "expression": { "mood_pos": 0.4, "mood_neg": 0.0, "brow_up": 0.3, "squint": 0.3, "head_nod": 0.45 },
+                "speech_energy": 0.55
+              }
+            ],
+            "choices": [
+              { "label": "Raccontami del Giappone in solitaria o dell'Himalaya", "next": "giappone_himalaya" },
+              { "label": "Com'è stato il Marocco con Sara e la Namibia?", "next": "marocco_namibia" },
+              { "label": "Dammi un tuo consiglio di vita da amico vero", "next": "consiglio" }
+            ]
+          },
+          "giappone_himalaya": {
+            "lines": [
+              {
+                "id": "03_giappone_1",
+                "text": "In Giappone da solo ho imparato cosa succede quando resti davvero in silenzio con te stesso, lontano da tutto il rumore che hai intorno.",
+                "audio": "audio/face_11/03_giappone_1.mp3",
+                "emotion": "wise",
+                "expression": { "mood_pos": 0.38, "mood_neg": 0.0, "brow_up": 0.25, "squint": 0.35, "head_nod": 0.48 },
+                "speech_energy": 0.54
+              },
+              {
+                "id": "04_himalaya_2",
+                "text": "E lassù sulla vetta dell'Himalaya capisci quanto siamo piccoli — e proprio per quello impari a non sprecare un solo giorno con chi ami.",
+                "audio": "audio/face_11/04_himalaya_2.mp3",
+                "emotion": "wise",
+                "expression": { "mood_pos": 0.48, "mood_neg": 0.0, "brow_up": 0.35, "squint": 0.25, "head_nod": 0.52 },
+                "speech_energy": 0.56
+              }
+            ],
+            "choices": [
+              { "label": "E il viaggio in Marocco con Sara o la Namibia?", "next": "marocco_namibia" },
+              { "label": "Un consiglio per i momenti difficili?", "next": "consiglio" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "marocco_namibia": {
+            "lines": [
+              {
+                "id": "05_marocco_1",
+                "text": "In Marocco insieme alla mia amata Sara ho scoperto il calore autentico della cultura araba, i gesti semplici e l'ospitalità vera.",
+                "audio": "audio/face_11/05_marocco_1.mp3",
+                "emotion": "amused",
+                "expression": { "mood_pos": 0.65, "mood_neg": 0.0, "brow_up": 0.32, "squint": 0.22, "head_nod": 0.5 },
+                "speech_energy": 0.58
+              },
+              {
+                "id": "06_namibia_2",
+                "text": "E nel deserto africano della Namibia ho provato sulla pelle l'immensità pura: non basta studiarlo sui libri, devi respirarci dentro.",
+                "audio": "audio/face_11/06_namibia_2.mp3",
+                "emotion": "wise",
+                "expression": { "mood_pos": 0.42, "mood_neg": 0.0, "brow_up": 0.28, "squint": 0.32, "head_nod": 0.45 },
+                "speech_energy": 0.55
+              }
+            ],
+            "choices": [
+              { "label": "Passa davanti a consolare Barce triste", "jump_to_face": "face_01" },
+              { "label": "Ascolta invece lo storico Barce elegante", "jump_to_face": "face_04" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          },
+          "consiglio": {
+            "lines": [
+              {
+                "id": "07_consiglio_1",
+                "text": "Prima regola della vita: dormi sempre le tue otto ore e non avere paura di mostrarti severo fuori se dentro sai restare giusto e gentile.",
+                "audio": "audio/face_11/07_consiglio_1.mp3",
+                "emotion": "wise",
+                "expression": { "mood_pos": 0.45, "mood_neg": 0.0, "brow_up": 0.3, "squint": 0.25, "head_nod": 0.5 },
+                "speech_energy": 0.56
+              },
+              {
+                "id": "08_consiglio_2",
+                "text": "E qualunque cosa ti succeda, sappi che da un amico vero puoi sempre bussare: io non mi tiro mai indietro. Adesso fai un giro a salutare gli altri lati di me!",
+                "audio": "audio/face_11/08_consiglio_2.mp3",
+                "emotion": "amused",
+                "expression": { "mood_pos": 0.6, "mood_neg": 0.0, "brow_up": 0.32, "squint": 0.2, "head_nod": 0.52 },
+                "speech_energy": 0.6
+              }
+            ],
+            "choices": [
+              { "label": "Saluta Barce triste sul fronte", "jump_to_face": "face_01" },
+              { "label": "Sali dallo storico Barce elegante", "jump_to_face": "face_04" },
+              { "label": "Torna all'inizio", "next": "intro" }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "interactive_props": [
+    {
+      "id": "face_05",
+      "name": "Campanella",
+      "element_type": "prop_bell",
+      "shape_key": "face_05_ring",
+      "spatial_position": {
+        "tier": "medio-alto",
+        "side": "fronte (tra Barce entusiasta e Barce triste)",
+        "y_meters": 1.372,
+        "azimuth_deg": 348.0,
+        "neighbors": [
+          "Barce elegante (sopra, 29 cm)",
+          "Barce entusiasta (sopra, 29 cm)",
+          "Barce stanco (sopra, 32 cm)",
+          "Barce triste (sotto, 34 cm)",
+          "Barce brontoloso (di lato, 41 cm)"
+        ]
+      },
+      "description": "Campanella scolpita sul fronte del tronco tra Barce entusiasta e Barce triste. Quando viene cliccata oscilla fisicamente, emette un rintocco e scatena la reazione vocale di uno dei volti vicini.",
+      "sound_profile": {
+        "type": "web_audio_chime",
+        "partials_hz": [880, 1320, 2110, 2940],
+        "decay_sec": 1.4
+      },
+      "ring_reactions": [
+        {
+          "responder_id": "face_09",
+          "responder_name": "Barce entusiasta",
+          "emotion": "excited",
+          "expression": { "mood_pos": 0.95, "mood_neg": 0.0, "brow_up": 0.85, "squint": 0.0, "head_nod": 0.45 },
+          "text": "DIN DON! OHHH sì, suonala ancora! Mi vibra tutta la corteccia, sembra una festa in piazza a Marrakech!",
+          "audio": "audio/face_05/rx_01_face_09.mp3",
+          "speech_energy": 0.95
+        },
+        {
+          "responder_id": "face_01",
+          "responder_name": "Barce triste",
+          "emotion": "sad",
+          "expression": { "mood_pos": 0.0, "mood_neg": 0.78, "brow_up": 0.35, "squint": 0.25, "head_nod": 0.2 },
+          "text": "Ah... quel rintocco proprio sopra la testa m'ha fatto quasi prendere un colpo. Sembrava una campana a morto per il mio lunedì.",
+          "audio": "audio/face_05/rx_02_face_01.mp3",
+          "speech_energy": 0.45
+        },
+        {
+          "responder_id": "face_06",
+          "responder_name": "Barce stanco",
+          "emotion": "tired",
+          "expression": { "mood_pos": 0.0, "mood_neg": 0.4, "brow_up": 0.0, "squint": 0.75, "head_nod": 0.5 },
+          "text": "Uff... ma la sveglia pure nel tronco?! Ero appena riuscito a chiudere mezzo occhio dopo quei cinquanta metri di corsa...",
+          "audio": "audio/face_05/rx_03_face_06.mp3",
+          "speech_energy": 0.32
+        },
+        {
+          "responder_id": "face_02",
+          "responder_name": "Barce brontoloso",
+          "emotion": "grumpy",
+          "expression": { "mood_pos": 0.0, "mood_neg": 0.72, "brow_up": 0.05, "squint": 0.65, "head_nod": 0.2 },
+          "text": "E suona pure quella campana adesso... ditemi almeno se è pronto qualcosa di decente al posto della pasta scondita!",
+          "audio": "audio/face_05/rx_04_face_02.mp3",
+          "speech_energy": 0.74
+        },
+        {
+          "responder_id": "face_04",
+          "responder_name": "Barce elegante",
+          "emotion": "refined",
+          "expression": { "mood_pos": 0.55, "mood_neg": 0.0, "brow_up": 0.45, "squint": 0.1, "head_nod": 0.5 },
+          "text": "Ah, un suono squisito e puntuale! Ricorda quasi i vecchi campanili di paese che scandivano le ore della storia.",
+          "audio": "audio/face_05/rx_05_face_04.mp3",
+          "speech_energy": 0.62
+        },
+        {
+          "responder_id": "face_07",
+          "responder_name": "Barce incazzato",
+          "emotion": "angry",
+          "expression": { "mood_pos": 0.0, "mood_neg": 1.0, "brow_up": 0.0, "squint": 0.9, "head_nod": 0.4 },
+          "text": "PORCA PUTTANA, CHI CAZZO STA SUONANDO QUELLA CAMPANA DI MERDA?! Mi rimbomba fino alle radici quaggiù! SMETTILA!",
+          "audio": "audio/face_05/rx_06_face_07.mp3",
+          "speech_energy": 1.0
+        }
+      ]
+    }
+  ]
+}
